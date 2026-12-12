@@ -20,6 +20,7 @@ dispatcher (this session)
 | `templates/ledger.example.json` | Ledger shape: slots, batons, statuses, evidence. |
 | `templates/baton.md` | Prompt skeleton for a self-contained baton. |
 | `scripts/ledger.py` | Stdlib-only ledger CLI: validate, status, next, claim, done, prune, init. |
+| `tests/test_ledger.py` | Unittest suite for the ledger invariants. |
 
 ## The ledger
 
@@ -37,6 +38,17 @@ python scripts/ledger.py prune ledger.json build b2 --reason "no record on any r
 ```
 
 Rule: a baton never moves to `done` without an evidence artifact. A prune without a reason is rejected by the CLI.
+
+## One baton cycle
+
+Slot `build`, baton `b1`:
+
+1. `next` shows `b1` queued with its gate.
+2. `claim` marks it `in_progress` with the agent id. A second claim in the same slot is rejected - one owner per slot.
+3. The agent works, commits, and reports evidence (commit, test output, artifact path).
+4. The dispatcher verifies the evidence against artifacts, then `done --evidence ...`.
+5. If the gate cannot pass, `prune --reason ...` instead. There is no third state.
+6. `next` now shows the following baton; the slot is refilled in the same turn.
 
 ## Installation
 
