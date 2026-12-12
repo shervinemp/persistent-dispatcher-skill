@@ -1,10 +1,10 @@
 ---
-name: dispatcher
+name: persistent-dispatcher
 description: Keep a long-running campaign moving indefinitely by dispatched subagents when the harness has no persistent mode. Use when a task has no natural end (multi-batch porting, migrations, research sweeps, content pipelines), when work should continue immediately as each agent returns, when running several parallel work streams with one live agent each, or when the harness only wakes you on background results - not for ordinary single-shot delegation.
 version: 1.0.0
 ---
 
-# Dispatcher
+# Persistent dispatcher
 
 Persistent mode = a campaign that never idles. Without harness support, build it from a **dispatch loop**: a fixed set of **slots** (work streams), each holding one live agent; when an agent returns, the dispatcher hands the next baton into that slot immediately. The campaign's memory is the **ledger** on disk, not the conversation.
 

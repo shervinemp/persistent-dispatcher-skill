@@ -1,4 +1,4 @@
-# Dispatcher
+# Persistent Dispatcher
 
 Keep a long-running campaign moving indefinitely by dispatched subagents when the harness has no persistent mode.
 
@@ -42,8 +42,8 @@ Rule: a baton never moves to `done` without an evidence artifact. A prune withou
 
 Copy the folder into your skills directory:
 
-- OpenCode: `~/.config/opencode/skills/dispatcher/`
-- Claude-style harnesses: `~/.agents/skills/dispatcher/`
+- OpenCode: `~/.config/opencode/skills/persistent-dispatcher/`
+- Claude-style harnesses: `~/.agents/skills/persistent-dispatcher/`
 
 ## License
 

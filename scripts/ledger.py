@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Minimal ledger CLI for the dispatcher pattern (stdlib only).
+"""Minimal ledger CLI for the persistent-dispatcher pattern (stdlib only).
 
 The ledger is the campaign's memory. This tool enforces the invariants the
 skill relies on: at most one live agent per slot, evidence on done, reason on
@@ -228,7 +228,7 @@ def cmd_validate(args):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Dispatcher ledger CLI")
+    parser = argparse.ArgumentParser(description="Persistent dispatcher ledger CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("init", help="create an empty ledger")
