@@ -1,0 +1,34 @@
+{
+  "campaign": "example-campaign",
+  "updated": "2026-12-12T00:00:00Z",
+  "budget": {
+    "maxSlots": 4,
+    "note": "Prune regenerable artifacts after each batch; review capacity is part of the budget."
+  },
+  "slots": [
+    {
+      "id": "build",
+      "owner": "repo:example",
+      "phase": "build",
+      "stop": "every baton done or pruned",
+      "batons": [
+        {
+          "id": "b1",
+          "goal": "Port foo_update and pass the exactness gate",
+          "gate": "T2 replay green on both legs",
+          "status": "queued",
+          "agent": null,
+          "evidence": null,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "owner": "repo:example",
+      "phase": "audit",
+      "stop": "every baton done or pruned",
+      "batons": []
+    }
+  ]
+}
